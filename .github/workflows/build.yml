@@ -10,7 +10,15 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: gradle build --no-daemon
+      - name: Build with Gradle Wrapper or Gradle 8
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew build --no-daemon
+          else
+            gradle wrapper --gradle-version 8.10.2 --no-daemon
+            ./gradlew build --no-daemon
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: realtherm-jar
